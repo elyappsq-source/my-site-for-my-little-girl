@@ -60,11 +60,11 @@
   function readProgress() {
     try {
       const saved = JSON.parse(localStorage.getItem(stateKey));
-      if (saved?.entered && Number.isInteger(saved.collected) && saved.collected >= 0 && saved.collected <= gifts.length) {
+      if (saved?.entered && Number.isInteger(saved.collected) && saved.collected >= 0 && saved.collected < gifts.length) {
         return {
           entered: true,
           collected: saved.collected,
-          ready: saved.ready === true && saved.collected > 0 && saved.collected < gifts.length,
+          ready: saved.ready === true && saved.collected > 0,
         };
       }
     } catch { /* The quest can run with storage disabled. */ }
